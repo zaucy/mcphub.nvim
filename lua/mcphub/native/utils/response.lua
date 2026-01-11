@@ -210,7 +210,9 @@ function PromptResponse:llm()
 end
 
 function PromptResponse:system()
-    self.current_role = "system"
+    -- MCP prompts strictly allow only "user" or "assistant" roles.
+    -- We map "system" to "user" for compliance.
+    self.current_role = "user"
     return self
 end
 

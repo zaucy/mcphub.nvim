@@ -92,6 +92,10 @@ local defaults = {
             add_mcp_prefix = false,
         },
     },
+    server = {
+        enabled = true, -- Whether to start the embedded MCP Native Server automatically
+        port = 4000, -- Default port for the embedded server
+    },
     ---@type MCPHub.WorkspaceConfig
     workspace = {
         enabled = true, -- Enables workspace-specific hubs

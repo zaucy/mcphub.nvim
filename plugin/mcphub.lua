@@ -24,6 +24,20 @@ end, {
     desc = "Toggle MCP Hub window",
 })
 
+vim.api.nvim_create_user_command("MCPHubServerStart", function(args)
+    local port = tonumber(args.args)
+    require("mcphub.server").start(port)
+end, {
+    nargs = "?",
+    desc = "Start the embedded MCP Native Server (SSE)",
+})
+
+vim.api.nvim_create_user_command("MCPHubServerStop", function()
+    require("mcphub.server").stop()
+end, {
+    desc = "Stop the embedded MCP Native Server",
+})
+
 --Auto-setup if configured via vim.g.mcphub
 if vim.g.mcphub then
     require("mcphub").setup(vim.g.mcphub)

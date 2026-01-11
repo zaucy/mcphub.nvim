@@ -12,6 +12,7 @@ local handlers = require("mcphub.utils.handlers")
 local log = require("mcphub.utils.log")
 local native = require("mcphub.native")
 local prompt_utils = require("mcphub.utils.prompt")
+local server_module = require("mcphub.server")
 local utils = require("mcphub.utils")
 
 -- Default timeouts
@@ -438,9 +439,17 @@ function MCPHub:handle_hub_ready()
     self.is_starting = false
     self:_update_global_state()
     self.on_ready(self)
+    self:refresh_native_servers()
     self:update_servers()
     if State.marketplace_state.status == "empty" then
         self:get_marketplace_catalog()
+    end
+
+    -- Start embedded server if enabled and not already running
+    if State.config.server and State.config.server.enabled then
+        if not server_module.is_running() then
+            server_module.start(State.config.server.port)
+        end
     end
 end
 
@@ -1187,6 +1196,8 @@ function MCPHub:stop()
     self.is_shutting_down = true
     -- Stop SSE connection
     self:stop_sse()
+    -- Stop embedded server
+    server_module.stop()
     self:_clean_up()
     self.is_shutting_down = false
 end
